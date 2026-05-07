@@ -5,6 +5,7 @@ import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { DISPLAY_DELAY_MS } from '../../utils/constants';
 import { writeCredentialFile } from '../../utils/credential-output';
+import { sanitizeText } from '../../utils/sanitize-text';
 
 interface RetrieveSpendRequestProps {
   repository: ISpendRequestResource;
@@ -226,7 +227,7 @@ export const RetrieveSpendRequest: React.FC<RetrieveSpendRequestProps> = ({
             </Text>
           </Text>
           <Text>
-            Merchant: <Text bold>{request?.merchant_name}</Text>
+            Merchant: <Text bold>{sanitizeText(request?.merchant_name)}</Text>
           </Text>
         </Box>
       </Box>
@@ -253,12 +254,12 @@ export const RetrieveSpendRequest: React.FC<RetrieveSpendRequestProps> = ({
           </Text>
         </Text>
         <Text>
-          Merchant: <Text bold>{request?.merchant_name}</Text>
+          Merchant: <Text bold>{sanitizeText(request?.merchant_name)}</Text>
         </Text>
         <Text>
           Line Items:{' '}
           <Text bold>
-            {request?.line_items.map((li) => li.name).join(', ')}
+            {request?.line_items.map((li) => sanitizeText(li.name)).join(', ')}
           </Text>
         </Text>
         {request?.shared_payment_token && (
@@ -311,16 +312,16 @@ export const RetrieveSpendRequest: React.FC<RetrieveSpendRequestProps> = ({
                 <Text bold> Billing Address:</Text>
                 <Text>
                   {'  '}
-                  {request.card.billing_address.name}
+                  {sanitizeText(request.card.billing_address.name)}
                 </Text>
                 <Text>
                   {'  '}
-                  {request.card.billing_address.line1}
+                  {sanitizeText(request.card.billing_address.line1)}
                 </Text>
                 {request.card.billing_address.line2 && (
                   <Text>
                     {'  '}
-                    {request.card.billing_address.line2}
+                    {sanitizeText(request.card.billing_address.line2)}
                   </Text>
                 )}
                 <Text>
@@ -331,11 +332,12 @@ export const RetrieveSpendRequest: React.FC<RetrieveSpendRequestProps> = ({
                     request.card.billing_address.postal_code,
                   ]
                     .filter(Boolean)
+                    .map((s) => sanitizeText(s))
                     .join(', ')}
                 </Text>
                 <Text>
                   {'  '}
-                  {request.card.billing_address.country}
+                  {sanitizeText(request.card.billing_address.country)}
                 </Text>
               </Box>
             )}

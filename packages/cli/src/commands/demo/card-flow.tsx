@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MarkdownText } from '../../utils/markdown-text';
 import { openUrl } from '../../utils/open-url';
 import { pollUntilApproved } from '../../utils/poll-until-approved';
+import { sanitizeText } from '../../utils/sanitize-text';
 import {
   DEMO_CARD_AMOUNT,
   DEMO_CARD_CONTEXT,
@@ -444,7 +445,9 @@ export const CardFlow: React.FC<CardFlowProps> = ({
                   <>
                     {'  '}
                     <Text dimColor>Zip </Text>
-                    <Text bold>{card.billing_address.postal_code}</Text>
+                    <Text bold>
+                      {sanitizeText(card.billing_address.postal_code)}
+                    </Text>
                   </>
                 )}
                 {card.valid_until && (
