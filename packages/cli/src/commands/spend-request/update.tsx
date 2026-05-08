@@ -8,6 +8,7 @@ import Spinner from 'ink-spinner';
 import type React from 'react';
 import { useCallback } from 'react';
 import { useAsyncAction } from '../../hooks/use-async-action';
+import { sanitizeText } from '../../utils/sanitize-text';
 
 interface UpdateSpendRequestProps {
   repository: ISpendRequestResource;
@@ -67,12 +68,12 @@ export const UpdateSpendRequest: React.FC<UpdateSpendRequestProps> = ({
           </Text>
         </Text>
         <Text>
-          Merchant: <Text bold>{request?.merchant_name}</Text>
+          Merchant: <Text bold>{sanitizeText(request?.merchant_name)}</Text>
         </Text>
         <Text>
           Line Items:{' '}
           <Text bold>
-            {request?.line_items.map((li) => li.name).join(', ')}
+            {request?.line_items.map((li) => sanitizeText(li.name)).join(', ')}
           </Text>
         </Text>
       </Box>

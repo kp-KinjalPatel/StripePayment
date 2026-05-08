@@ -3,6 +3,7 @@ import { Box, Text } from 'ink';
 import Spinner from 'ink-spinner';
 import type React from 'react';
 import { useCallback, useEffect, useState } from 'react';
+import { sanitizeText } from '../../utils/sanitize-text';
 import { ApprovalWaitingView } from './approval-waiting-view';
 import { useApprovalPolling } from './use-approval-polling';
 
@@ -92,7 +93,7 @@ export const RequestApproval: React.FC<RequestApprovalProps> = ({
             </Text>
           </Text>
           <Text>
-            Merchant: <Text bold>{result?.merchant_name}</Text>
+            Merchant: <Text bold>{sanitizeText(result?.merchant_name)}</Text>
           </Text>
           {result?.credential_type === 'shared_payment_token' &&
             result.shared_payment_token && (

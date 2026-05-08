@@ -4,6 +4,7 @@ import Spinner from 'ink-spinner';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { DISPLAY_DELAY_MS } from '../../utils/constants';
+import { sanitizeText } from '../../utils/sanitize-text';
 
 interface PaymentMethodsListProps {
   resource: IPaymentMethodsResource;
@@ -69,15 +70,14 @@ export const PaymentMethodsList: React.FC<PaymentMethodsListProps> = ({
       <Text bold>Payment Methods</Text>
       <Box flexDirection="column" marginTop={1}>
         {methods.map((pm) => {
-          const label =
+          const label = sanitizeText(
             pm.card_details?.brand ??
-            pm.bank_account_details?.bank_name ??
-            'Bank account';
+              pm.bank_account_details?.bank_name ??
+              'Bank account',
+          );
           const last4 =
             pm.card_details?.last4 ?? pm.bank_account_details?.last4;
-          const suffix = [pm.nickname ? `(${pm.nickname})` : '']
-            .filter(Boolean)
-            .join(' ');
+          const suffix = pm.nickname ? `(${sanitizeText(pm.nickname)})` : '';
           return (
             <Box key={pm.id} paddingX={2}>
               <Text>

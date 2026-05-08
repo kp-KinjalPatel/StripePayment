@@ -9,6 +9,7 @@ import type React from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { DISPLAY_DELAY_MS } from '../../utils/constants';
 import { writeCredentialFile } from '../../utils/credential-output';
+import { sanitizeText } from '../../utils/sanitize-text';
 import { AppDownloadQrCodes } from './app-download-qr-codes';
 import { ApprovalWaitingView } from './approval-waiting-view';
 import { useApprovalPolling } from './use-approval-polling';
@@ -134,12 +135,14 @@ export const CreateSpendRequest: React.FC<CreateSpendRequestProps> = ({
             </Text>
           </Text>
           <Text>
-            Merchant: <Text bold>{request?.merchant_name}</Text>
+            Merchant: <Text bold>{sanitizeText(request?.merchant_name)}</Text>
           </Text>
           <Text>
             Line Items:{' '}
             <Text bold>
-              {request?.line_items.map((li) => li.name).join(', ') || 'N/A'}
+              {request?.line_items
+                .map((li) => sanitizeText(li.name))
+                .join(', ') || 'N/A'}
             </Text>
           </Text>
           {request?.credential_type === 'shared_payment_token' &&

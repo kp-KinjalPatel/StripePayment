@@ -104,6 +104,13 @@ Key input field notes:
 |------|--------|
 | `--auth <path>` | Store auth credentials in a specific file instead of the default platform config location. `auth login` writes to this file; all other commands read from it. Parsed from `process.argv` and stripped before incur processes flags. |
 
+## Security: Terminal Output Sanitization
+
+All server-returned string fields rendered in interactive mode (Ink `<Text>` components) **must** be wrapped with `sanitizeText()` from `packages/cli/src/utils/sanitize-text.ts`. This prevents ANSI escape sequence injection — malicious merchants can embed terminal control characters in fields like `merchant_name` or `line_items[].name` to spoof the approval UI.
+
+Fields that require sanitization: any string originating from API responses displayed to the user (e.g. `merchant_name`, `line_items[].name`, `billing_address.*`, payment method `brand`, `bank_name`, `nickname`).
+
+JSON output mode (`--format json`) is **not** affected — `JSON.stringify` encodes escape sequences as Unicode literals.
 ## Environment Variables
 
 | Variable | Effect |
